@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | ServeEase - Track Your Requests</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Serve<span>Ease</span></a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" id="myBookingsNav" href="my-bookings.html">My Bookings</a></li>
+                </ul>
+                <div class="d-none d-flex align-items-center" id="userProfile">
+                   <span class="text-white opacity-75 me-3" id="userName">Hello, User</span>
+                   <button class="btn btn-outline-teal" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-white border-bottom mb-5">
+        <div class="container animate-up">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="fw-bold mb-1">My <span class="text-gradient">Bookings</span></h1>
+                    <p class="text-muted">Manage your service history and appointments</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="services.html" class="btn btn-outline-primary rounded-pill px-4">Book New Service</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <div class="container mb-5">
+        <div class="row g-4" id="myBookingsGrid">
+            <!-- Loaded via JS -->
+             <div class="col-12 text-center py-5">
+                <div class="spinner-grow text-primary" role="status"></div>
+             </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="modal fade" id="reviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header border-0 bg-dark text-white p-4">
+                    <h5 class="modal-title fw-bold">Rate Your Experience</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <p class="text-muted small mb-4 text-center">How was your service? Your rating helps us maintain high standards.</p>
+                    <form id="reviewForm">
+                        <input type="hidden" id="reviewBookingId">
+                        <input type="hidden" id="reviewServiceId">
+                        <input type="hidden" id="selectedRating" value="5">
+                        
+                        <div class="text-center mb-4 star-input bg-white p-3 rounded-3 shadow-sm">
+                            <i class="fas fa-star h2 mx-1 cursor-pointer text-warning" data-value="1"></i>
+                            <i class="fas fa-star h2 mx-1 cursor-pointer text-warning" data-value="2"></i>
+                            <i class="fas fa-star h2 mx-1 cursor-pointer text-warning" data-value="3"></i>
+                            <i class="fas fa-star h2 mx-1 cursor-pointer text-warning" data-value="4"></i>
+                            <i class="fas fa-star h2 mx-1 cursor-pointer text-warning" data-value="5"></i>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-uppercase opacity-75">Share Feedback</label>
+                            <textarea class="form-control border-0 shadow-sm" id="reviewComment" rows="4" placeholder="Describe the quality of service..." required style="border-radius: 15px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow-lg">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/booking.js"></script>
+    <script src="assets/js/reviews.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!checkAuth()) return;
+            loadMyBookings();
+            initStarRating();
+        });
+
+        const reviewModalElement = document.getElementById('reviewModal');
+        const reviewModal = new bootstrap.Modal(reviewModalElement);
+
+        function openReviewModal(bookingId, serviceId) {
+            document.getElementById('reviewBookingId').value = bookingId;
+            document.getElementById('reviewServiceId').value = serviceId;
+            reviewModal.show();
+        }
+
+        document.getElementById('reviewForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Submitting...';
+
+            const reviewData = {
+                booking: document.getElementById('reviewBookingId').value,
+                service: document.getElementById('reviewServiceId').value,
+                rating: parseInt(document.getElementById('selectedRating').value),
+                comment: document.getElementById('reviewComment').value
+            };
+            
+            submitReview(reviewData).then(success => {
+                if(success) reviewModal.hide();
+                btn.disabled = false;
+                btn.innerHTML = 'Submit Review';
+            });
+        });
+
+        function initStarRating() {
+            const stars = document.querySelectorAll('.star-input i');
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const val = parseInt(star.getAttribute('data-value'));
+                    document.getElementById('selectedRating').value = val;
+                    stars.forEach((s, idx) => {
+                        if (idx < val) {
+                            s.classList.remove('far-star');
+                            s.classList.add('fas');
+                            s.classList.add('text-warning');
+                        } else {
+                            s.classList.add('far-star');
+                            s.classList.remove('fas');
+                            s.classList.remove('text-warning');
+                        }
+                    });
+                });
+            });
+        }
+    </script>
+    <style>
+        .cursor-pointer { cursor: pointer; transition: transform 0.2s; }
+        .cursor-pointer:hover { transform: scale(1.2); }
+    </style>
+</body>
+</html>
+

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ServeEase - Join the Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-container">
+
+    <div class="auth-card animate-up" style="max-width: 600px;">
+        <div class="text-center mb-5">
+            <a href="index.html" class="navbar-brand fs-1">Serve<span>Ease</span></a>
+            <p class="text-muted mt-3">Join our community of professionals and homeowners.</p>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <form id="registerForm">
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <label for="name" class="form-label small fw-bold text-uppercase opacity-75">Full Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label small fw-bold text-uppercase opacity-75">Email Address</label>
+                    <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+                </div>
+            </div>
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <label for="password" class="form-label small fw-bold text-uppercase opacity-75">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="phone" class="form-label small fw-bold text-uppercase opacity-75">Phone Number</label>
+                    <input type="text" class="form-control" id="phone" placeholder="9876543210" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="address" class="form-label small fw-bold text-uppercase opacity-75">Address</label>
+                <textarea class="form-control" id="address" rows="2" placeholder="Your full address..." required></textarea>
+            </div>
+            <div class="mb-5">
+                <label class="form-label small fw-bold text-uppercase opacity-75 d-block">Join as</label>
+                <div class="d-flex gap-4">
+                    <div class="form-check custom-radio">
+                        <input class="form-check-input" type="radio" name="role" id="roleUser" value="user" checked>
+                        <label class="form-check-label" for="roleUser">Customer</label>
+                    </div>
+                    <div class="form-check custom-radio">
+                        <input class="form-check-input" type="radio" name="role" id="roleAdmin" value="admin">
+                        <label class="form-check-label" for="roleAdmin">Professional / Admin</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100 py-3 mb-4">Create Account</button>
+            <div class="text-center">
+                <p class="mb-0 text-muted small">Already have an account? <a href="login.html" class="text-accent fw-bold text-decoration-none">Sign In</a></p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const role = document.querySelector('input[name="role"]:checked').value;
+
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+            btn.disabled = true;
+
+            const success = await register({ name, email, password, phone, address, role });
+            
+            if (!success) {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        if (localStorage.getItem('token')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

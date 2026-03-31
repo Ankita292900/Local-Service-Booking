@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Services | ServeEase - Professional Experts</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Serve<span>Ease</span></a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item d-none" id="myBookingsNav"><a class="nav-link" href="my-bookings.html">My Bookings</a></li>
+                </ul>
+                <div class="d-flex align-items-center" id="authButtons">
+                    <a href="login.html" class="btn btn-outline-teal me-3">Login</a>
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="d-none" id="userProfile">
+                   <span class="text-white opacity-75 me-3" id="userName">Hello, User</span>
+                   <button class="btn btn-outline-teal" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-white border-bottom">
+        <div class="container text-center animate-up">
+            <h1 class="fw-bold display-5">Find the <span class="text-gradient">Perfect Expert</span></h1>
+            <p class="text-muted lead">The best way to get things done at home</p>
+            <div class="max-600 mx-auto mt-4 px-3">
+                <div class="search-box p-2 bg-light border">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" id="searchInput" class="form-control border-0 bg-transparent shadow-none" placeholder="Search for plumbing, cleaning, etc.">
+                        <button class="btn btn-primary rounded-pill px-4 ms-2" onclick="applyFilters()">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Sidebar Filters -->
+                <div class="col-lg-3">
+                    <div class="card border-0 shadow-sm p-4 mb-4 animate-up" style="border-radius: 20px;">
+                        <h5 class="fw-bold mb-4">Filters</h5>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold mb-3 small text-uppercase letter-spacing-1">Categories</label>
+                            <div class="form-check mb-2 custom-checkbox">
+                                <input class="form-check-input category-filter" type="checkbox" value="plumber" id="catPlumber">
+                                <label class="form-check-label" for="catPlumber">Plumbing</label>
+                            </div>
+                            <div class="form-check mb-2 custom-checkbox">
+                                <input class="form-check-input category-filter" type="checkbox" value="electrician" id="catElectrician">
+                                <label class="form-check-label" for="catElectrician">Electrician</label>
+                            </div>
+                            <div class="form-check mb-2 custom-checkbox">
+                                <input class="form-check-input category-filter" type="checkbox" value="cleaner" id="catCleaner">
+                                <label class="form-check-label" for="catCleaner">Cleaning</label>
+                            </div>
+                            <div class="form-check mb-2 custom-checkbox">
+                                <input class="form-check-input category-filter" type="checkbox" value="carpenter" id="catCarpenter">
+                                <label class="form-check-label" for="catCarpenter">Carpentry</label>
+                            </div>
+                            <div class="form-check mb-2 custom-checkbox">
+                                <input class="form-check-input category-filter" type="checkbox" value="painter" id="catPainter">
+                                <label class="form-check-label" for="catPainter">Painting</label>
+                            </div>
+                            <div class="form-check custom-checkbox">
+                                <input class="form-check-input category-filter" type="checkbox" value="ac technician" id="catAC">
+                                <label class="form-check-label" for="catAC">AC Repair</label>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 opacity-10">
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold mb-3 small text-uppercase letter-spacing-1">Price Range</label>
+                            <input type="range" class="form-range custom-range" min="100" max="5000" step="100" id="priceRange" value="5000">
+                            <div class="d-flex justify-content-between text-muted small mt-2">
+                                <span>₹100</span>
+                                <span class="fw-bold text-primary" id="priceLabel">₹5000</span>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary w-100 mb-2" onclick="applyFilters()">Apply Filters</button>
+                        <button class="btn btn-link text-muted w-100 text-decoration-none small" onclick="resetFilters()">Clear All</button>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4 animate-up">
+                        <h5 class="text-muted fw-normal mb-0" id="resultsCount">0 services available</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="small text-muted me-2">Sort By:</span>
+                            <select class="form-select w-auto border-0 bg-white shadow-sm rounded-pill px-3" id="sortBy" onchange="applyFilters()">
+                                <option value="newest">Newest First</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-4" id="servicesGrid">
+                        <!-- Loaded via JS -->
+                        <div class="col-12 text-center py-5">
+                            <div class="spinner-grow text-primary" role="status"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container border-top border-secondary pt-5 pb-3 opacity-75 text-center">
+            <p class="small mb-0">&copy; 2024 ServeEase. Your Home Service Partner.</p>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('category');
+            const search = params.get('search');
+            
+            if (cat) {
+                 document.querySelectorAll('.category-filter').forEach(cb => {
+                    if (cb.value === cat) cb.checked = true;
+                 });
+            }
+            if (search) document.getElementById('searchInput').value = search;
+            
+            applyFilters();
+        });
+
+        document.getElementById('priceRange').addEventListener('input', (e) => {
+            document.getElementById('priceLabel').innerText = `₹${e.target.value}`;
+        });
+
+        function applyFilters() {
+            const categories = Array.from(document.querySelectorAll('.category-filter:checked')).map(cb => cb.value);
+            const maxPrice = document.getElementById('priceRange').value;
+            const search = document.getElementById('searchInput').value;
+            const sort = document.getElementById('sortBy').value;
+
+            const filters = {
+                category: categories.join(','),
+                maxPrice: maxPrice,
+                q: search,
+                sort: sort
+            };
+
+            loadAllServices(filters);
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('.category-filter').forEach(cb => cb.checked = false);
+            document.getElementById('priceRange').value = 5000;
+            document.getElementById('priceLabel').innerText = '₹5000';
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        }
+    </script>
+</body>
+</html>
+

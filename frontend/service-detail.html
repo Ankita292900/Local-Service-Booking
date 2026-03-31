@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details | ServeEase - Book Your Pro</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Serve<span>Ease</span></a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item d-none" id="myBookingsNav"><a class="nav-link" href="my-bookings.html">My Bookings</a></li>
+                </ul>
+                <div class="d-flex align-items-center" id="authButtons">
+                    <a href="login.html" class="btn btn-outline-teal me-3">Login</a>
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="d-none" id="userProfile">
+                   <span class="text-white opacity-75 me-3" id="userName">Hello, User</span>
+                   <button class="btn btn-outline-teal" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Detail Content -->
+    <div class="container py-5">
+        <nav aria-label="breadcrumb" class="mb-4 animate-up">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" class="text-accent text-decoration-none small fw-bold">Home</a></li>
+                <li class="breadcrumb-item"><a href="services.html" class="text-accent text-decoration-none small fw-bold">Services</a></li>
+                <li class="breadcrumb-item active small text-muted" aria-current="page">Service Detail</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5">
+            <!-- Left Side: Service Info -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 animate-up">
+                    <img id="serviceImage" src="https://via.placeholder.com/800x450" class="img-fluid" alt="Service" style="max-height: 450px; width: 100%; object-fit: cover;">
+                </div>
+                
+                <div class="animate-up" style="animation-delay: 0.1s">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <span id="serviceCategory" class="service-badge shadow-sm mb-3 d-inline-block">CATEGORY</span>
+                            <h1 id="serviceTitle" class="fw-bold display-5">Service Title</h1>
+                            <div class="d-flex align-items-center gap-3 mt-2">
+                                <span class="text-muted small"><i class="fas fa-user-circle me-2 text-primary"></i> <span id="serviceProvider">Pro Name</span></span>
+                                <span class="text-muted small"><i class="fas fa-shield-halved me-2 text-primary"></i> Verified Expert</span>
+                            </div>
+                        </div>
+                        <div class="text-end bg-white p-3 rounded-4 shadow-sm">
+                            <div class="d-flex align-items-center justify-content-end mb-1">
+                                <i class="fas fa-star text-warning h4 mb-0 me-2"></i>
+                                <span id="serviceRating" class="h4 fw-bold mb-0">4.5</span>
+                            </div>
+                            <p class="text-muted small mb-0" id="serviceReviewsCount">(120 reviews)</p>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold mb-3 mt-5">Overview</h5>
+                    <p id="serviceDescription" class="text-muted mb-5 lead opacity-75">Detailed description of the service and what it includes will be loaded here dynamically.</p>
+
+                    <hr class="my-5 opacity-10">
+
+                    <!-- Reviews Section -->
+                    <div class="mb-5">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0">What Customers Say</h5>
+                            <button class="btn btn-link text-accent text-decoration-none small fw-bold">View All Reviews</button>
+                        </div>
+                        <div id="reviewsContainer">
+                            <!-- Loaded via JS -->
+                             <div class="text-center py-4">
+                                <div class="spinner-border text-primary spinner-border-sm" role="status"></div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Booking Form -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-lg rounded-4 sticky-lg-top animate-up" style="top: 100px; animation-delay: 0.2s">
+                    <div class="card-body p-4">
+                        <div class="bg-light p-3 rounded-4 mb-4 text-center">
+                            <span class="text-muted small d-block mb-1">Starting from</span>
+                            <h3 id="servicePrice" class="text-primary fw-bold mb-0">₹500<span class="small fw-normal text-muted">/hr</span></h3>
+                        </div>
+
+                        <form id="bookingForm">
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-uppercase opacity-75">Select Date</label>
+                                <input type="date" class="form-control" id="bookingDate" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-uppercase opacity-75">Prefered Time</label>
+                                <select class="form-select" id="timeSlot" required>
+                                    <option value="" selected disabled>Choose a slot</option>
+                                    <option value="morning">Morning (9 AM - 12 PM)</option>
+                                    <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                                    <option value="evening">Evening (4 PM - 8 PM)</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-uppercase opacity-75">Work Address</label>
+                                <textarea class="form-control" id="bookingAddress" rows="3" placeholder="Street, landmark, pincode..." required style="border-radius: 12px;"></textarea>
+                            </div>
+                             <div class="mb-4">
+                                <label class="form-label small fw-bold text-uppercase opacity-75">Contact Number</label>
+                                <input type="tel" class="form-control" id="bookingPhone" placeholder="+91 XXXXX XXXXX" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-3 mt-2 fw-bold rounded-pill">Securely Book Now</button>
+                            
+                            <div class="mt-4 p-3 border rounded-4 bg-white shadow-sm">
+                                <div class="d-flex align-items-center small text-muted">
+                                    <i class="fas fa-info-circle text-accent me-2"></i>
+                                    <span>No upfront payment. Pay after service completion.</span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container border-top border-secondary pt-5 pb-4 opacity-75 text-center">
+            <p class="small mb-0">&copy; 2024 ServeEase. Your satisfaction is our priority.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/booking.js"></script>
+    <script src="assets/js/reviews.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceId = urlParams.get('id');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!serviceId) window.location.href = 'services.html';
+            loadServiceDetail(serviceId);
+            loadReviews(serviceId);
+            
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                document.getElementById('bookingAddress').value = user.address || '';
+                document.getElementById('bookingPhone').value = user.phone || '';
+            }
+            
+            // Set min date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').setAttribute('min', today);
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+            btn.disabled = true;
+
+            const bookingData = {
+                service: serviceId,
+                bookingDate: document.getElementById('bookingDate').value,
+                timeSlot: document.getElementById('timeSlot').value,
+                address: document.getElementById('bookingAddress').value,
+                phone: document.getElementById('bookingPhone').value
+            };
+            
+            createBooking(bookingData).then(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
+
